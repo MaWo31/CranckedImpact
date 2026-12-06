@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="crancked_impact"
-run/main_scene="uid://87t7gat1e1up"
+run/main_scene="uid://s138f1byxw1b"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

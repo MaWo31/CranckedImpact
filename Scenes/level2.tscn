@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://s138f1byxw1b"]
+
+[ext_resource type="Script" uid="uid://c8a1buqp6oy83" path="res://Scripts/level.gd" id="1_cmmbj"]
+[ext_resource type="PackedScene" uid="uid://b03ytwah6t7ul" path="res://Scenes/Player.tscn" id="2_1k4by"]
+[ext_resource type="PackedScene" uid="uid://d1re5tfoli528" path="res://Scenes/platform.tscn" id="3_dlanv"]
+[ext_resource type="Script" uid="uid://cs30tna0etf07" path="res://Scripts/camera_2d.gd" id="3_onqnr"]
+
+[node name="Level2" type="Node2D" unique_id=1375590625]
+script = ExtResource("1_cmmbj")
+
+[node name="Player" parent="." unique_id=391905776 instance=ExtResource("2_1k4by")]
+position = Vector2(0, -128)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1109582335]
+unique_name_in_owner = true
+zoom = Vector2(0.75, 0.75)
+script = ExtResource("3_onqnr")
+
+[node name="Platform" parent="." unique_id=1471227411 instance=ExtResource("3_dlanv")]
+width = 10

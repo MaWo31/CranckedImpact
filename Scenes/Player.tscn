@@ -19,7 +19,6 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_52ee3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97680251]
-visible = false
 shape = SubResource("RectangleShape2D_rpqav")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1135779621 node_paths=PackedStringArray("initial_state")]

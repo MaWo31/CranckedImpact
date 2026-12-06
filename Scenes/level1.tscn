@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://87t7gat1e1up"]
+
+[ext_resource type="Script" uid="uid://c8a1buqp6oy83" path="res://Scripts/level.gd" id="1_y4dr7"]
+[ext_resource type="Texture2D" uid="uid://c6ysve8q7fijm" path="res://Assets/finishline.png" id="2_didp7"]
+[ext_resource type="PackedScene" uid="uid://b03ytwah6t7ul" path="res://Scenes/Player.tscn" id="3_2a60c"]
+[ext_resource type="Script" uid="uid://cs30tna0etf07" path="res://Scripts/camera_2d.gd" id="4_4iphx"]
+[ext_resource type="PackedScene" uid="uid://d1re5tfoli528" path="res://Scenes/platform.tscn" id="5_jgkgd"]
+
+[node name="Level1" type="Node2D" unique_id=155066237]
+script = ExtResource("1_y4dr7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1321949942]
+position = Vector2(63, 649)
+texture = ExtResource("2_didp7")
+
+[node name="Player" parent="." unique_id=391905776 instance=ExtResource("3_2a60c")]
+position = Vector2(5, -130)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=974500478]
+unique_name_in_owner = true
+zoom = Vector2(0.75, 0.75)
+script = ExtResource("4_4iphx")
+
+[node name="Platform" parent="." unique_id=1471227411 instance=ExtResource("5_jgkgd")]
+width = 15
+
+[node name="Platform2" parent="." unique_id=1093459069 instance=ExtResource("5_jgkgd")]
+position = Vector2(1408, 0)
+width = 7
+max_shift_distance = 896.0
+
+[node name="Platform3" parent="." unique_id=331664353 instance=ExtResource("5_jgkgd")]
+position = Vector2(-1024, -1216)
+rotation = 1.5707964
+width = 20
+
+[node name="Platform4" parent="." unique_id=2110217115 instance=ExtResource("5_jgkgd")]
+position = Vector2(1920, 1)
+rotation = 1.5707964
+width = 17
+
+[node name="Platform5" parent="." unique_id=855449381 instance=ExtResource("5_jgkgd")]
+position = Vector2(448, 1024)
+width = 22
+
+[node name="Platform6" parent="." unique_id=285693330 instance=ExtResource("5_jgkgd")]
+position = Vector2(-1024, 576)
+rotation = 1.5707964
+width = 8
