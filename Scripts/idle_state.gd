@@ -3,6 +3,10 @@ extends State
 @export var jump_state: State
 @export var fall_state: State
 @onready var player: CharacterBody2D = $"../.."
+@onready var sprite: AnimatedSprite2D = %AnimatedSprite2D
+
+func enter_state() -> void:
+	sprite.animation = "idle"
 
 func physics_update(_delta: float) -> void:
 	if player.velocity.y < 0:
