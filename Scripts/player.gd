@@ -1,4 +1,6 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
+
+signal camera_shook(strength)
 
 @onready var camera_2d: Camera2D = %Camera2D
 @onready var state_machine: StateMachine = $StateMachine
@@ -8,6 +10,9 @@ var max_vertical_speed = 10000
 var jump_velocity = -800.0
 var gravity = 2000.0
 var down_gravity_mult = 8.0
+
+func _ready() -> void:
+	state_machine.shake_camera.connect(cam_shake)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -31,3 +36,4 @@ func _physics_process(delta: float) -> void:
 
 func cam_shake(strength):
 	camera_2d.apply_shake(strength)
+	camera_shook.emit(strength)

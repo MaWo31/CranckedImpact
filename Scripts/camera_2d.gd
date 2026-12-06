@@ -17,7 +17,6 @@ func _process(delta: float) -> void:
 			shake_strength = 0.0
 		
 		offset = randomOffset()
-		print(shake_strength)
 
 func randomOffset() -> Vector2:
 	return Vector2(rng.randf_range(-shake_strength,shake_strength),rng.randf_range(-shake_strength,shake_strength))

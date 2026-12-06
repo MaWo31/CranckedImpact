@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b03ytwah6t7ul"]
 
 [ext_resource type="Script" uid="uid://bfofcm72u8xet" path="res://Scripts/player.gd" id="1_kyqiw"]
-[ext_resource type="Texture2D" uid="uid://b1wcwr7d6pwda" path="res://icon.svg" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://cqsf04ll5m3ag" path="res://Assets/fatass.png" id="2_52ee3"]
 [ext_resource type="Script" uid="uid://c68haklxhkvp6" path="res://Scripts/state_machine.gd" id="3_dewec"]
 [ext_resource type="Script" uid="uid://c3kmeum5r1y7a" path="res://Scripts/idle_state.gd" id="4_nn08x"]
 [ext_resource type="Script" uid="uid://c21xeu16idece" path="res://Scripts/jump_state.gd" id="5_nn08x"]
@@ -15,9 +15,11 @@ size = Vector2(128, 128)
 script = ExtResource("1_kyqiw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1823680032]
-texture = ExtResource("1_rpqav")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_52ee3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97680251]
+visible = false
 shape = SubResource("RectangleShape2D_rpqav")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1135779621 node_paths=PackedStringArray("initial_state")]

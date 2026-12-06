@@ -1,6 +1,7 @@
 class_name State extends Node
 
 signal switch_state(state: State)
+signal cam_shake(shake_strength: float)
 
 func enter_state() -> void:
 	pass

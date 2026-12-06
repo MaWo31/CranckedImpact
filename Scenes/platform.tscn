@@ -1,15 +1,23 @@
 [gd_scene format=3 uid="uid://d1re5tfoli528"]
 
-[ext_resource type="Texture2D" uid="uid://b1wcwr7d6pwda" path="res://icon.svg" id="1_1rc8e"]
+[ext_resource type="Script" uid="uid://dtbouehdoj5o7" path="res://Scripts/platform.gd" id="1_n5262"]
+[ext_resource type="Texture2D" uid="uid://cqkdymhles2se" path="res://Assets/platform.png" id="2_n5262"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1rc8e"]
-size = Vector2(5120, 128)
+size = Vector2(128, 128)
 
 [node name="Platform" type="AnimatableBody2D" unique_id=1471227411]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=722749149]
-scale = Vector2(40, 1)
-texture = ExtResource("1_1rc8e")
+script = ExtResource("1_n5262")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=807417741]
 shape = SubResource("RectangleShape2D_1rc8e")
+
+[node name="SpriteHolder" type="Node2D" parent="." unique_id=922396994]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="SpriteHolder" unique_id=722749149]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_n5262")
+region_enabled = true
+region_rect = Rect2(512, 0, 256, 256)
