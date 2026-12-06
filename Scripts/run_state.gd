@@ -1,0 +1,13 @@
+extends State
+@onready var player: CharacterBody2D = $"../.."
+@export var jump_state: State
+@export var fall_state: State
+@export var idle_state: State
+
+func physics_update(_delta: float) -> void:
+	if !Input.get_axis("ui_left", "ui_right"):
+		switch_state.emit(idle_state)
+	if player.velocity.y < 0:
+		switch_state.emit(jump_state)
+	if player.velocity.y > 0:
+		switch_state.emit(fall_state)

@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b03ytwah6t7ul"]
+
+[ext_resource type="Script" uid="uid://bfofcm72u8xet" path="res://Scripts/player.gd" id="1_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://b1wcwr7d6pwda" path="res://icon.svg" id="1_rpqav"]
+[ext_resource type="Script" uid="uid://c68haklxhkvp6" path="res://Scripts/state_machine.gd" id="3_dewec"]
+[ext_resource type="Script" uid="uid://c3kmeum5r1y7a" path="res://Scripts/idle_state.gd" id="4_nn08x"]
+[ext_resource type="Script" uid="uid://c21xeu16idece" path="res://Scripts/jump_state.gd" id="5_nn08x"]
+[ext_resource type="Script" uid="uid://bdvdu68501sqg" path="res://Scripts/fall_state.gd" id="6_52ee3"]
+[ext_resource type="Script" uid="uid://bgc7df8c83tvd" path="res://Scripts/run_state.gd" id="7_52ee3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqav"]
+size = Vector2(128, 128)
+
+[node name="Player" type="CharacterBody2D" unique_id=391905776]
+script = ExtResource("1_kyqiw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1823680032]
+texture = ExtResource("1_rpqav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97680251]
+shape = SubResource("RectangleShape2D_rpqav")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1135779621 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_dewec")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://c68haklxhkvp6"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=451372901 node_paths=PackedStringArray("run_state", "jump_state", "fall_state")]
+script = ExtResource("4_nn08x")
+run_state = NodePath("../Run")
+jump_state = NodePath("../Jump")
+fall_state = NodePath("../Fall")
+metadata/_custom_type_script = "uid://c4hl1lqcpid2t"
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1849907758 node_paths=PackedStringArray("fall_state", "idle_state")]
+script = ExtResource("5_nn08x")
+fall_state = NodePath("../Fall")
+idle_state = NodePath("../Idle")
+metadata/_custom_type_script = "uid://c4hl1lqcpid2t"
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1025519809 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("6_52ee3")
+idle_state = NodePath("../Idle")
+metadata/_custom_type_script = "uid://c4hl1lqcpid2t"
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=208775501 node_paths=PackedStringArray("jump_state", "fall_state", "idle_state")]
+script = ExtResource("7_52ee3")
+jump_state = NodePath("../Jump")
+fall_state = NodePath("../Fall")
+idle_state = NodePath("../Idle")
+metadata/_custom_type_script = "uid://c4hl1lqcpid2t"
