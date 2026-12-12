@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://jv11l17ebt7g"]
+
+[ext_resource type="Script" uid="uid://c8a1buqp6oy83" path="res://Scripts/level.gd" id="1_6o2xc"]
+[ext_resource type="PackedScene" uid="uid://d1re5tfoli528" path="res://Scenes/platform.tscn" id="2_petmu"]
+[ext_resource type="PackedScene" uid="uid://b03ytwah6t7ul" path="res://Scenes/Player.tscn" id="3_nm84x"]
+[ext_resource type="PackedScene" uid="uid://d28lt5tbl78cl" path="res://Scenes/camera_2d.tscn" id="4_d77hw"]
+[ext_resource type="PackedScene" uid="uid://dwugfbijh4j2y" path="res://Scenes/kill_zone.tscn" id="5_jaajx"]
+
+[node name="Level3" type="Node2D" unique_id=79029498]
+script = ExtResource("1_6o2xc")
+
+[node name="Player" parent="." unique_id=391905776 instance=ExtResource("3_nm84x")]
+position = Vector2(4, -127)
+
+[node name="Camera2D" parent="Player" unique_id=457853648 instance=ExtResource("4_d77hw")]
+unique_name_in_owner = true
+
+[node name="Platform" parent="." unique_id=1471227411 instance=ExtResource("2_petmu")]
+width = 10
+
+[node name="Platform2" parent="." unique_id=718216053 instance=ExtResource("2_petmu")]
+z_index = 5
+position = Vector2(0, -896)
+width = 40
+max_shift_distance = 1280.0
+shift_mult = 1.0
+
+[node name="KillZone" parent="Platform2" unique_id=1640958150 instance=ExtResource("5_jaajx")]
+position = Vector2(0, 65)
+rotation = 3.1415927
+
+[node name="Platform3" parent="." unique_id=585966640 instance=ExtResource("2_petmu")]
+position = Vector2(960, 0)
+width = 5
+max_shift_distance = 256.0
+shift_mult = 7.0
+
+[node name="Platform4" parent="." unique_id=709431919 instance=ExtResource("2_petmu")]
+position = Vector2(1600, 128)
+width = 5
+
+[node name="Platform5" parent="." unique_id=978958645 instance=ExtResource("2_petmu")]
+position = Vector2(1216, -320)
+rotation = 1.5707964
+width = 4
+
+[node name="Platform6" parent="." unique_id=207002158 instance=ExtResource("2_petmu")]
+position = Vector2(576, 192)
+rotation = 1.5707964
+width = 2
+
+[node name="Platform7" parent="." unique_id=43944883 instance=ExtResource("2_petmu")]
+position = Vector2(1920, -128)
+width = 2
+max_shift_distance = 128.0
+shift_mult = 10.0
+
+[node name="Platform8" parent="." unique_id=747373700 instance=ExtResource("2_petmu")]
+position = Vector2(2219, -110)
+rotation = 1.5707964
+width = 2
+
+[node name="KillZone" parent="." unique_id=1943405820 instance=ExtResource("5_jaajx")]
+position = Vector2(0, 550)

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bg0tykb3pg0cj"]
+
+[ext_resource type="Texture2D" uid="uid://c6ysve8q7fijm" path="res://Assets/finishline.png" id="1_nv66a"]
+[ext_resource type="Script" uid="uid://ds22dhfdv4x5h" path="res://Scripts/finish.gd" id="1_o6pr6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(760, 760)
+
+[node name="Finish" type="Area2D" unique_id=1286296779]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_o6pr6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=991549942]
+texture = ExtResource("1_nv66a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=468005906]
+shape = SubResource("RectangleShape2D_bhunq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

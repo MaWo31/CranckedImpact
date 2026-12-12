@@ -10,9 +10,9 @@ func enter_state() -> void:
 	sprite.animation = "run"
 
 func physics_update(_delta: float) -> void:
-	if !Input.get_axis("ui_left", "ui_right"):
+	if !Input.get_axis("move_left", "move_right"):
 		switch_state.emit(idle_state)
-	elif Input.get_axis("ui_left", "ui_right") == -1:
+	elif Input.get_axis("move_left", "move_right") == -1:
 		sprite.flip_h = true
 	else:
 		sprite.flip_h = false

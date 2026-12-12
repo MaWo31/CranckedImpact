@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d28lt5tbl78cl"]
+
+[ext_resource type="Script" uid="uid://cs30tna0etf07" path="res://Scripts/camera_2d.gd" id="1_omgnx"]
+
+[node name="Camera2D" type="Camera2D" unique_id=457853648]
+zoom = Vector2(0.75, 0.75)
+script = ExtResource("1_omgnx")

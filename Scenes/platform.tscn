@@ -6,6 +6,7 @@
 size = Vector2(128, 128)
 
 [node name="Platform" type="AnimatableBody2D" unique_id=1471227411]
+z_index = 1
 script = ExtResource("1_n5262")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=807417741]

@@ -2,7 +2,9 @@ class_name Platform extends AnimatableBody2D
 @export var width := 1
 @export var width_translation := 128
 @export var max_shift_distance: float = 0.0
+@export var shift_mult: float = 0.0
 var shifted := 0.0
+var in_range := false
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var sprite_holder: Node2D = %SpriteHolder
 
@@ -14,7 +16,9 @@ func _ready() -> void:
 	collision_shape.shape.size = Vector2(col_tiles, 128)
 
 func shift(strength):
-	var desired_shift := max_shift_distance * (1.0 - exp(-0.003 * strength))
+	if not in_range:
+		return
+	var desired_shift := max_shift_distance * (1.0 - exp(-0.001 * shift_mult * strength))
 	var shifter := minf(desired_shift, max_shift_distance - shifted)
 	shifted += shifter
 	position.y += shifter

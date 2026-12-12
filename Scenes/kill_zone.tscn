@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dwugfbijh4j2y"]
+
+[ext_resource type="Script" uid="uid://chhe2q28f4lbh" path="res://Scripts/kill_zone.gd" id="1_d6013"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bhunq"]
+
+[node name="KillZone" type="Area2D" unique_id=1640958150]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_d6013")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=923024210]
+shape = SubResource("WorldBoundaryShape2D_bhunq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

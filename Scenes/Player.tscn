@@ -7,9 +7,10 @@
 [ext_resource type="Script" uid="uid://bdvdu68501sqg" path="res://Scripts/fall_state.gd" id="6_52ee3"]
 [ext_resource type="Script" uid="uid://bgc7df8c83tvd" path="res://Scripts/run_state.gd" id="7_52ee3"]
 [ext_resource type="Texture2D" uid="uid://bwjpt15iuty6s" path="res://Assets/fatass_spritesheet.png" id="8_bhhdu"]
+[ext_resource type="Script" uid="uid://bunttjkm2aecb" path="res://Scripts/shake_range.gd" id="8_megsn"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqav"]
-size = Vector2(128, 128)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_1rc8e"]
+points = PackedVector2Array(-20, -50, -50, -10, -50, 55, -45, 60, 45, 60, 50, 55, 50, -10, 20, -50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
 atlas = ExtResource("8_bhhdu")
@@ -122,11 +123,16 @@ animations = [{
 "speed": 11.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 896.0
+
 [node name="Player" type="CharacterBody2D" unique_id=391905776]
+collision_layer = 2
 script = ExtResource("1_kyqiw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97680251]
-shape = SubResource("RectangleShape2D_rpqav")
+position = Vector2(1.5, 0)
+shape = SubResource("ConvexPolygonShape2D_1rc8e")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1135779621 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_dewec")
@@ -165,3 +171,12 @@ sprite_frames = SubResource("SpriteFrames_bhunq")
 animation = &"run"
 autoplay = "idle"
 frame_progress = 0.7649961
+
+[node name="ShakeRange" type="Area2D" parent="." unique_id=1855191348]
+collision_layer = 8
+script = ExtResource("8_megsn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShakeRange" unique_id=2007178061]
+shape = SubResource("CircleShape2D_bhunq")
+
+[connection signal="body_entered" from="ShakeRange" to="ShakeRange" method="_on_body_entered"]

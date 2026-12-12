@@ -13,5 +13,5 @@ func physics_update(_delta: float) -> void:
 		switch_state.emit(jump_state)
 	if player.velocity.y > 0:
 		switch_state.emit(fall_state)
-	if player.is_on_floor() and Input.get_axis("ui_left", "ui_right"):
+	if player.is_on_floor() and Input.get_axis("move_left", "move_right"):
 		switch_state.emit(run_state)
