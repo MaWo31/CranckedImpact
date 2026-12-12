@@ -7,7 +7,7 @@ var rng = RandomNumberGenerator.new()
 var shake_strength := 0.0
 
 func apply_shake(strength: float):
-	shake_strength = strength
+	shake_strength = strength * 2
 	shake_fade = strength / (strength / 4)
 
 func _process(delta: float) -> void:

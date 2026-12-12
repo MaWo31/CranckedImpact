@@ -35,5 +35,6 @@ func _physics_process(delta: float) -> void:
 	state_machine.physics_update(delta)
 
 func cam_shake(strength):
+	get_parent().change_color()
 	camera_2d.apply_shake(strength)
 	camera_shook.emit(strength)

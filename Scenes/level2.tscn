@@ -6,11 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://d28lt5tbl78cl" path="res://Scenes/camera_2d.tscn" id="3_styii"]
 [ext_resource type="PackedScene" uid="uid://bg0tykb3pg0cj" path="res://Scenes/finish.tscn" id="5_onqnr"]
 [ext_resource type="PackedScene" uid="uid://dwugfbijh4j2y" path="res://Scenes/kill_zone.tscn" id="6_styii"]
+[ext_resource type="Texture2D" uid="uid://bp2r1gkrt6jpf" path="res://Assets/arrow.png" id="7_lgosu"]
 
 [node name="Level2" type="Node2D" unique_id=1375590625]
 script = ExtResource("1_cmmbj")
 
 [node name="Player" parent="." unique_id=391905776 instance=ExtResource("2_1k4by")]
+z_index = 10
 position = Vector2(0, -128)
 
 [node name="Camera2D" parent="Player" unique_id=457853648 instance=ExtResource("3_styii")]
@@ -50,3 +52,9 @@ position = Vector2(3573, 162)
 
 [node name="KillZone" parent="." unique_id=1640958150 instance=ExtResource("6_styii")]
 position = Vector2(0, 1408)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1028668776]
+position = Vector2(2110, -481)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_lgosu")

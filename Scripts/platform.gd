@@ -3,6 +3,8 @@ class_name Platform extends AnimatableBody2D
 @export var width_translation := 128
 @export var max_shift_distance: float = 0.0
 @export var shift_mult: float = 0.0
+@export var is_spiked: bool = false
+@export var bot_spike: bool = false
 var shifted := 0.0
 var in_range := false
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -14,6 +16,24 @@ func _ready() -> void:
 	var col_tiles := width * width_translation
 	print(col_tiles, " width= ", width)
 	collision_shape.shape.size = Vector2(col_tiles, 128)
+	if is_spiked:
+		var killzone = $KillZone
+		var kill_col = killzone.get_node("CollisionShape2D")
+		print("Kill col: ", kill_col)
+		kill_col.shape = collision_shape.shape
+		kill_col.shape.size = Vector2(col_tiles -64, 64)
+		for i in width:
+			var sprite2d := Sprite2D.new()
+			sprite2d.texture = preload("res://Assets/spike.png")
+			sprite2d.scale = Vector2(0.5,0.5)
+			sprite2d.position.y = -32
+			if bot_spike:
+				sprite2d.flip_v = true
+			if width % 2:
+				sprite2d.position.x = -128 * ((width/2) - i)
+			else:
+				sprite2d.position.x = (-128 * ((width/2) - i)) + 64
+			killzone.add_child(sprite2d)
 
 func shift(strength):
 	if not in_range:

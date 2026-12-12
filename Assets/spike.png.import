@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c57c5o7gaoirw"
-path="res://.godot/imported/crancked_impact.apple-touch-icon.png-943427225914d861819b57a6c8054a93.ctex"
+uid="uid://dqw8bjd35thah"
+path="res://.godot/imported/spike.png-fb9908511d069deb9cc04a78c96eefc3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/crancked_impact.apple-touch-icon.png"
-dest_files=["res://.godot/imported/crancked_impact.apple-touch-icon.png-943427225914d861819b57a6c8054a93.ctex"]
+source_file="res://Assets/spike.png"
+dest_files=["res://.godot/imported/spike.png-fb9908511d069deb9cc04a78c96eefc3.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

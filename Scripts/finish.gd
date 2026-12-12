@@ -4,5 +4,4 @@ extends Area2D
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		print("Im Finnish")
-		collision_shape_2d.disabled = true
 		GameMaster.next_level()

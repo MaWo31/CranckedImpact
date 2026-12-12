@@ -173,6 +173,7 @@ autoplay = "idle"
 frame_progress = 0.7649961
 
 [node name="ShakeRange" type="Area2D" parent="." unique_id=1855191348]
+z_index = 10
 collision_layer = 8
 script = ExtResource("8_megsn")
 
