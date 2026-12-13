@@ -23,29 +23,42 @@ position = Vector2(32, 32)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_q85f0")
 
-[node name="MusicSlider" parent="." unique_id=1302325456 instance=ExtResource("3_p1mel")]
+[node name="Control" type="Control" parent="." unique_id=456354265]
+layout_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -328.0
-offset_top = 80.0
-offset_right = -72.0
-offset_bottom = 112.0
+offset_left = -320.0
+offset_top = 64.0
+offset_bottom = 128.0
 grow_horizontal = 0
 
-[node name="Button2" type="Button" parent="." unique_id=324957161]
+[node name="MusicSlider" parent="Control" unique_id=1302325456 instance=ExtResource("3_p1mel")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 16.0
+offset_right = -64.0
+offset_bottom = 48.0
+grow_horizontal = 0
+
+[node name="Button2" type="Button" parent="Control" unique_id=324957161]
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -64.0
-offset_top = 64.0
-offset_bottom = 128.0
+offset_bottom = 64.0
 grow_horizontal = 0
 focus_mode = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Button2" unique_id=510261546]
+[node name="Sprite2D" type="Sprite2D" parent="Control/Button2" unique_id=510261546]
 position = Vector2(32, 32)
 texture = ExtResource("4_u5uhc")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="mouse_entered" from="Control" to="." method="_on_control_mouse_entered"]
+[connection signal="mouse_exited" from="Control" to="." method="_on_control_mouse_exited"]
+[connection signal="pressed" from="Control/Button2" to="." method="_on_button_2_pressed"]
