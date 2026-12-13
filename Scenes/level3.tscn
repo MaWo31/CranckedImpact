@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d1re5tfoli528" path="res://Scenes/platform.tscn" id="2_petmu"]
 [ext_resource type="PackedScene" uid="uid://b03ytwah6t7ul" path="res://Scenes/Player.tscn" id="3_nm84x"]
 [ext_resource type="PackedScene" uid="uid://d28lt5tbl78cl" path="res://Scenes/camera_2d.tscn" id="4_d77hw"]
+[ext_resource type="PackedScene" uid="uid://colo2nvl70f3u" path="res://Scenes/canvas_layer.tscn" id="4_qrg6c"]
 [ext_resource type="PackedScene" uid="uid://dwugfbijh4j2y" path="res://Scenes/kill_zone.tscn" id="5_jaajx"]
 [ext_resource type="PackedScene" uid="uid://bg0tykb3pg0cj" path="res://Scenes/finish.tscn" id="6_mrxql"]
 
@@ -16,6 +17,8 @@ position = Vector2(4, -127)
 [node name="Camera2D" parent="Player" unique_id=457853648 instance=ExtResource("4_d77hw")]
 unique_name_in_owner = true
 z_index = 10
+
+[node name="CanvasLayer" parent="Player" unique_id=1215162904 instance=ExtResource("4_qrg6c")]
 
 [node name="Platform" parent="." unique_id=1471227411 instance=ExtResource("2_petmu")]
 width = 10

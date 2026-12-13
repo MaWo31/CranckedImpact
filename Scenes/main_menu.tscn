@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://0k2dme2xd4qo"]
+
+[ext_resource type="Script" uid="uid://ccye7qpyrx2rw" path="res://Scripts/main_menu.gd" id="1_28flt"]
+[ext_resource type="Texture2D" uid="uid://dbu0j2e0wt57w" path="res://Assets/titlescreen.png" id="2_48xlc"]
+
+[node name="MainMenu" type="Control" unique_id=2101310649]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28flt")
+
+[node name="Titlescreen" type="Sprite2D" parent="." unique_id=269380375]
+position = Vector2(960.00006, 540)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_48xlc")
+
+[node name="Button" type="Button" parent="." unique_id=703506]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 706.0
+offset_top = 366.0
+offset_right = 1209.0
+offset_bottom = 606.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

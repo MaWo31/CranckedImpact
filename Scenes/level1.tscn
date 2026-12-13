@@ -7,12 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://bg0tykb3pg0cj" path="res://Scenes/finish.tscn" id="5_y4dr7"]
 [ext_resource type="PackedScene" uid="uid://dwugfbijh4j2y" path="res://Scenes/kill_zone.tscn" id="6_didp7"]
 [ext_resource type="Texture2D" uid="uid://djpq60185suhx" path="res://Assets/instruction.png" id="7_2a60c"]
+[ext_resource type="PackedScene" uid="uid://colo2nvl70f3u" path="res://Scenes/canvas_layer.tscn" id="8_4iphx"]
 
 [node name="Level1" type="Node2D" unique_id=155066237]
 script = ExtResource("1_y4dr7")
 
 [node name="Player" parent="." unique_id=391905776 instance=ExtResource("3_2a60c")]
-z_index = 10
 position = Vector2(5, -130)
 
 [node name="Camera2D" parent="Player" unique_id=457853648 instance=ExtResource("3_didp7")]
@@ -55,3 +55,5 @@ position = Vector2(34, 2061)
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1944189934]
 position = Vector2(73, -469)
 texture = ExtResource("7_2a60c")
+
+[node name="CanvasLayer" parent="." unique_id=1215162904 instance=ExtResource("8_4iphx")]

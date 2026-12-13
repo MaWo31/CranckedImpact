@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dcyfob1p0p6sm"]
+
+[ext_resource type="Script" uid="uid://c7uo2roxkrpma" path="res://Scripts/thanks_for_playing.gd" id="1_58tln"]
+[ext_resource type="Texture2D" uid="uid://ct3tyy148k3xp" path="res://Assets/thanks_screen.png" id="2_7xexf"]
+
+[node name="ThanksForPlaying" type="Control" unique_id=670925244]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_58tln")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1370492652]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1653397397]
+modulate = Color(1, 1, 1, 0)
+offset_left = 133.0
+offset_top = 861.0
+offset_right = 872.0
+offset_bottom = 1080.0
+theme_override_font_sizes/font_size = 128
+
+[node name="ThanksScreen" type="Sprite2D" parent="." unique_id=1065972665]
+position = Vector2(960, 540)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_7xexf")
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]

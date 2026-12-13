@@ -12,10 +12,6 @@ func enter_state() -> void:
 func physics_update(_delta: float) -> void:
 	if !Input.get_axis("move_left", "move_right"):
 		switch_state.emit(idle_state)
-	elif Input.get_axis("move_left", "move_right") == -1:
-		sprite.flip_h = true
-	else:
-		sprite.flip_h = false
 	if player.velocity.y < 0:
 		switch_state.emit(jump_state)
 	if player.velocity.y > 0:

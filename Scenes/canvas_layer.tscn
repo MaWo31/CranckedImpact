@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://colo2nvl70f3u"]
+
+[ext_resource type="Script" uid="uid://d3iv8o7mw8euy" path="res://Scripts/canvas_layer.gd" id="1_5oaki"]
+[ext_resource type="Texture2D" uid="uid://dfyd82wuuvpk8" path="res://Assets/retry.png" id="2_q85f0"]
+[ext_resource type="PackedScene" uid="uid://b0prq4mkjt7ld" path="res://Scenes/music_slider.tscn" id="3_p1mel"]
+[ext_resource type="Texture2D" uid="uid://2pqxgtyx70jy" path="res://Assets/music_icon.png" id="4_u5uhc"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1215162904]
+script = ExtResource("1_5oaki")
+
+[node name="Button" type="Button" parent="." unique_id=2147190958]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_bottom = 64.0
+grow_horizontal = 0
+size_flags_horizontal = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Button" unique_id=1452133132]
+position = Vector2(32, 32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_q85f0")
+
+[node name="MusicSlider" parent="." unique_id=1302325456 instance=ExtResource("3_p1mel")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -328.0
+offset_top = 80.0
+offset_right = -72.0
+offset_bottom = 112.0
+grow_horizontal = 0
+
+[node name="Button2" type="Button" parent="." unique_id=324957161]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 64.0
+offset_bottom = 128.0
+grow_horizontal = 0
+focus_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Button2" unique_id=510261546]
+position = Vector2(32, 32)
+texture = ExtResource("4_u5uhc")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

@@ -9,8 +9,8 @@ func exit_state() -> void:
 	delta_fall = abs(player_start_pos - player.global_position.y) / 100
 	shake_strength = 500.0 * (1.0 - exp(-0.03 * delta_fall))
 	cam_shake.emit(shake_strength)
-	print(player_start_pos, ", ", player.global_position.y)
-	print(delta_fall, ", ", shake_strength)
+#	print(player_start_pos, ", ", player.global_position.y)
+#	print(delta_fall, ", ", shake_strength)
 
 func enter_state() -> void:
 	delta_fall = 0.0

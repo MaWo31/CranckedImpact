@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bgc7df8c83tvd" path="res://Scripts/run_state.gd" id="7_52ee3"]
 [ext_resource type="Texture2D" uid="uid://bwjpt15iuty6s" path="res://Assets/fatass_spritesheet.png" id="8_bhhdu"]
 [ext_resource type="Script" uid="uid://bunttjkm2aecb" path="res://Scripts/shake_range.gd" id="8_megsn"]
+[ext_resource type="Texture2D" uid="uid://dm1vbfbn4yxff" path="res://Assets/ded.png" id="8_yoq75"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_1rc8e"]
 points = PackedVector2Array(-20, -50, -50, -10, -50, 55, -45, 60, 45, 60, 50, 55, 50, -10, 20, -50)
@@ -127,6 +128,7 @@ animations = [{
 radius = 896.0
 
 [node name="Player" type="CharacterBody2D" unique_id=391905776]
+z_index = 10
 collision_layer = 2
 script = ExtResource("1_kyqiw")
 
@@ -171,6 +173,11 @@ sprite_frames = SubResource("SpriteFrames_bhunq")
 animation = &"run"
 autoplay = "idle"
 frame_progress = 0.7649961
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1065097379]
+visible = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_yoq75")
 
 [node name="ShakeRange" type="Area2D" parent="." unique_id=1855191348]
 z_index = 10

@@ -7,12 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://bg0tykb3pg0cj" path="res://Scenes/finish.tscn" id="5_onqnr"]
 [ext_resource type="PackedScene" uid="uid://dwugfbijh4j2y" path="res://Scenes/kill_zone.tscn" id="6_styii"]
 [ext_resource type="Texture2D" uid="uid://bp2r1gkrt6jpf" path="res://Assets/arrow.png" id="7_lgosu"]
+[ext_resource type="Script" uid="uid://bpfnvow3e0tp1" path="res://Scripts/level2_canvas.gd" id="8_mhlpv"]
+[ext_resource type="PackedScene" uid="uid://colo2nvl70f3u" path="res://Scenes/canvas_layer.tscn" id="9_ng020"]
+[ext_resource type="Texture2D" uid="uid://bchwxnpl4b73t" path="res://Assets/hint.png" id="9_vn2uo"]
 
 [node name="Level2" type="Node2D" unique_id=1375590625]
 script = ExtResource("1_cmmbj")
 
 [node name="Player" parent="." unique_id=391905776 instance=ExtResource("2_1k4by")]
-z_index = 10
 position = Vector2(0, -128)
 
 [node name="Camera2D" parent="Player" unique_id=457853648 instance=ExtResource("3_styii")]
@@ -51,10 +53,32 @@ width = 8
 position = Vector2(3573, 162)
 
 [node name="KillZone" parent="." unique_id=1640958150 instance=ExtResource("6_styii")]
-position = Vector2(0, 1408)
+position = Vector2(0, 862)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1028668776]
 position = Vector2(2110, -481)
 rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_lgosu")
+
+[node name="Hint" type="CanvasLayer" parent="." unique_id=317325231]
+script = ExtResource("8_mhlpv")
+
+[node name="Button" type="Button" parent="Hint" unique_id=1726461713]
+offset_right = 128.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+
+[node name="Sprite2D" type="Sprite2D" parent="Hint/Button" unique_id=1572503391]
+position = Vector2(64, 32)
+texture = ExtResource("9_vn2uo")
+
+[node name="Label" type="Label" parent="Hint" unique_id=241730776]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "*You can jump on platforms even when 
+they aren't all the way down*"
+
+[node name="CanvasLayer" parent="." unique_id=1215162904 instance=ExtResource("9_ng020")]
+
+[connection signal="pressed" from="Hint/Button" to="Hint" method="_on_button_pressed"]

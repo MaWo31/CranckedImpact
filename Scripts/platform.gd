@@ -14,12 +14,10 @@ func _ready() -> void:
 	create_platform_sprite()
 	collision_shape.shape = collision_shape.shape.duplicate()
 	var col_tiles := width * width_translation
-	print(col_tiles, " width= ", width)
 	collision_shape.shape.size = Vector2(col_tiles, 128)
 	if is_spiked:
 		var killzone = $KillZone
 		var kill_col = killzone.get_node("CollisionShape2D")
-		print("Kill col: ", kill_col)
 		kill_col.shape = collision_shape.shape
 		kill_col.shape.size = Vector2(col_tiles -64, 64)
 		for i in width:
@@ -42,7 +40,6 @@ func shift(strength):
 	var shifter := minf(desired_shift, max_shift_distance - shifted)
 	shifted += shifter
 	position.y += shifter
-	print(shifter)
 
 func create_platform_sprite():
 	for i in width:
