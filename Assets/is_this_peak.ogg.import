@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/is_this_peak.ogg-0794c42432e657dcb7e307f473c0
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
